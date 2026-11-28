@@ -16,6 +16,7 @@ import org.testng.annotations.Test;
 
 import base.BaseTest;
 import pageobjects.LoginPage;
+import utils.ExcelUtil;
 import listeners.TestListener;
 @Listeners(TestListener.class)
 public class Logintest extends BaseTest {
@@ -26,8 +27,10 @@ public class Logintest extends BaseTest {
 	public void errormsgvalidation() {
 		
 		LoginPage loginpage=new LoginPage(driver);
-		loginpage.enterusername("standard_user");
-		loginpage.enterpassword("wrgpwd");
+		String username = ExcelUtil.getCellData("Sheet1", 1, 0);//standard_user
+        String password = ExcelUtil.getCellData("Sheet1", 1, 1);
+		loginpage.enterusername(username);
+		loginpage.enterpassword(password);
 		loginpage.clickloginbtn();
 		
 		String actualmsg=driver.findElement(By.xpath("//h3[@data-test='error']")).getText();
@@ -41,10 +44,12 @@ public class Logintest extends BaseTest {
 		// TODO Auto-generated method stub
 		
 		String actualtitle=driver.getTitle();
-		String expected_title="Swag L";
+		String expected_title="Swag Labs";
 		Assert.assertEquals(actualtitle, expected_title);
 		LoginPage loginpage=new LoginPage(driver);
-		loginpage.login("standard_user","secret_sauce");
+		String username = ExcelUtil.getCellData("Sheet1", 1, 0);//standard_user
+        String password = ExcelUtil.getCellData("Sheet1", 1, 1);
+		loginpage.login(username,password);
 		String actualurl=driver.getCurrentUrl();
 		System.out.println(actualurl);
 		String expectedurl="inventory";
