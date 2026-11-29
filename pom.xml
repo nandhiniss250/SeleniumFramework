@@ -16,7 +16,7 @@
     <groupId>org.testng</groupId>
     <artifactId>testng</artifactId>
     <version>7.12.0</version>
-    <scope>test</scope>
+    
 </dependency>
 
 <dependency>
@@ -74,8 +74,8 @@
             <artifactId>maven-compiler-plugin</artifactId>
             <version>3.13.0</version>
             <configuration>
-                <source>17</source>   <!-- Change to 8 or 11 if needed -->
-                <target>17</target>
+                <source>25</source>   <!-- Change to 8 or 11 if needed -->
+                <target>25</target>
             </configuration>
         </plugin>
         <!-- Surefire Plugin for TestNG -->
