@@ -1,7 +1,9 @@
 package base;
 
+import java.io.FileInputStream;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Properties;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -25,7 +27,7 @@ public class BaseTest {
 
     public static ExtentReports extent;
     public static ThreadLocal<ExtentTest> test = new ThreadLocal<>();
-    
+    public static Properties prop;
     public WebDriver getDriver() {
         return driver;
     }
@@ -50,6 +52,20 @@ public class BaseTest {
 
     @BeforeClass
     public void setup() {
+    	
+    	try {
+            prop = new Properties();
+            FileInputStream fis = new FileInputStream("src/main/resources/config.properties");
+            prop.load(fis);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        String browser = prop.getProperty("browser");
+        String url = prop.getProperty("url");
+
+        // Browser setup with WebDriverManager
+        if (browser.equalsIgnoreCase("chrome")) {
 
         ChromeOptions options = new ChromeOptions();
 
@@ -74,6 +90,7 @@ public class BaseTest {
 
         driver = new ChromeDriver(options);
         driver.get("https://www.saucedemo.com/");
+        }
     }
 
     @BeforeMethod
