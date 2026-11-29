@@ -1,0 +1,59 @@
+pipeline {
+    agent any
+
+    tools {
+        jdk 'JDK25'
+        maven 'Maven'
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'pipeline {
+    agent any
+
+    tools {
+        jdk 'JDK17'
+        maven 'Maven'
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/nandhiniss250/SeleniumFramework'
+            }
+        }
+
+        stage('Execute Automation Tests') {
+            steps {
+                bat 'mvn clean test'
+            }
+        }
+    }
+
+    post {
+        always {
+            echo 'Automation execution completed'
+        }
+    }
+}'
+            }
+        }
+
+        stage('Execute Automation Tests') {
+            steps {
+                bat 'mvn clean test'
+            }
+        }
+    }
+
+    post {
+        always {
+            echo 'Automation execution completed'
+        }
+    }
+}
