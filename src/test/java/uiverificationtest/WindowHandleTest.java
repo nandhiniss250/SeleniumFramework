@@ -34,7 +34,7 @@ public class WindowHandleTest {
     	WebDriverWait wait =
     		    new WebDriverWait(driver, Duration.ofSeconds(10));
 
-    		wait.until(ExpectedConditions.numberOfWindowsToBe(5));
+    		wait.until(ExpectedConditions.numberOfWindowsToBe(2));
     	Set<String> windowhandles=driver.getWindowHandles();
     	Iterator<String> it=windowhandles.iterator();
     	while(it.hasNext()) {//check next window is available

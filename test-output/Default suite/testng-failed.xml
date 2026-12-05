@@ -3,18 +3,13 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="test.Logintest">
+      <class name="uiverificationtest.WindowHandleTest">
         <methods>
-          <include name="setup"/>
-          <include name="teardown"/>
-          <include name="setupReport"/>
-          <include name="errormsgvalidation"/>
-          <include name="recordResult"/>
-          <include name="login"/>
-          <include name="generateReport"/>
-          <include name="startTest"/>
+          <include name="tearDown"/>
+          <include name="windowhandletest"/>
+          <include name="setUp"/>
         </methods>
-      </class> <!-- test.Logintest -->
+      </class> <!-- uiverificationtest.WindowHandleTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

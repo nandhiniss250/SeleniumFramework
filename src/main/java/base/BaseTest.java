@@ -21,6 +21,8 @@ import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 
+import utils.ConfigReader;
+
 public class BaseTest {
 
     protected WebDriver driver;
@@ -53,17 +55,11 @@ public class BaseTest {
     @BeforeClass
     public void setup() {
     	
-    	try {
-            prop = new Properties();
-            FileInputStream fis = new FileInputStream("src/main/resources/config.properties");
-            prop.load(fis);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+    	String browser =
+                ConfigReader.getProperty("browser");
 
-        String browser = prop.getProperty("browser");
-        String url = prop.getProperty("url");
-
+            String url =
+                ConfigReader.getProperty("url");
         // Browser setup with WebDriverManager
         if (browser.equalsIgnoreCase("chrome")) {
 
@@ -89,7 +85,7 @@ public class BaseTest {
         options.addArguments("--window-size=1920,1080");
 
         driver = new ChromeDriver(options);
-        driver.get("https://www.saucedemo.com/");
+        driver.get(url);
         }
     }
 
